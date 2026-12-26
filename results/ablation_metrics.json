@@ -1,0 +1,124 @@
+{
+  "onnx_max_abs_holdout_error": 1.9197862000108756e-07,
+  "split_counts": [
+    6300,
+    1350,
+    1350
+  ],
+  "source": "local loan data; generated fixtures by default",
+  "uncalibrated_tier1_ece": 0.0335,
+  "router_thresholds": {
+    "tau_low": 0.14,
+    "tau_high": 0.18,
+    "tau_decision": 0.1228,
+    "delta_abstain": 0.03,
+    "val_escalation_rate": 0.2193,
+    "val_cost_per_1k": 197571.47
+  },
+  "fairness_thresholds": {
+    "group_0_high_income_zip": 0.08,
+    "group_1_low_income_zip": 0.27
+  },
+  "ablation_table": {
+    "1. Tier 1 Only (LightGBM ONNX)": {
+      "roc_auc": 0.7412,
+      "pr_auc": 0.4503,
+      "ece": 0.0539,
+      "exp_loss_per_1k_usd": 221000.0,
+      "eod": 0.0884,
+      "dpd": 0.0884,
+      "subgroup_ece_gap": 0.0474,
+      "escalation_rate": 0.0,
+      "abstain_rate": 0.0,
+      "p50_ms": 0.29,
+      "p99_ms": 6.38
+    },
+    "TF-IDF logistic regression": {
+      "roc_auc": 0.7165,
+      "pr_auc": 0.4356,
+      "ece": 0.0109,
+      "exp_loss_per_1k_usd": 265708.7,
+      "eod": 0.034,
+      "dpd": 0.0223,
+      "subgroup_ece_gap": 0.0202,
+      "escalation_rate": 1.0,
+      "abstain_rate": 0.0,
+      "p50_ms": 1.02,
+      "p99_ms": 2.36
+    },
+    "TF-IDF fusion": {
+      "roc_auc": 0.7555,
+      "pr_auc": 0.4628,
+      "ece": 0.0529,
+      "exp_loss_per_1k_usd": 203297.35,
+      "eod": 0.0835,
+      "dpd": 0.1034,
+      "subgroup_ece_gap": 0.0648,
+      "escalation_rate": 0.2111,
+      "abstain_rate": 0.0,
+      "p50_ms": 0.33,
+      "p99_ms": 2.56
+    },
+    "Rule-augmented text fusion": {
+      "roc_auc": 0.7537,
+      "pr_auc": 0.4617,
+      "ece": 0.0493,
+      "exp_loss_per_1k_usd": 203297.35,
+      "eod": 0.0835,
+      "dpd": 0.1034,
+      "subgroup_ece_gap": 0.0557,
+      "escalation_rate": 0.2111,
+      "abstain_rate": 0.0,
+      "p50_ms": 0.4,
+      "p99_ms": 2.95
+    },
+    "Group thresholds and abstention": {
+      "roc_auc": 0.7537,
+      "pr_auc": 0.4617,
+      "ece": 0.0493,
+      "exp_loss_per_1k_usd": 208067.72,
+      "eod": 0.0574,
+      "dpd": 0.0121,
+      "subgroup_ece_gap": 0.0557,
+      "escalation_rate": 0.2111,
+      "abstain_rate": 0.0785,
+      "p50_ms": 0.36,
+      "p99_ms": 2.87
+    }
+  },
+  "failure_samples": [
+    {
+      "loan_id": "LC-107650",
+      "actual_default": 0,
+      "predicted_decline": 1,
+      "tier1_prob": 0.3333,
+      "fused_prob": 0.3333,
+      "sub_grade": "C3",
+      "dti": 12.94,
+      "fico_range_low": 669,
+      "desc": "High-interest payday loan consolidation after recent income drop and multiple recent credit inquiries."
+    },
+    {
+      "loan_id": "LC-107654",
+      "actual_default": 0,
+      "predicted_decline": 1,
+      "tier1_prob": 0.1417,
+      "fused_prob": 0.1992,
+      "sub_grade": "C3",
+      "dti": 20.52,
+      "fico_range_low": 671,
+      "desc": "High-interest payday loan consolidation after recent income drop and multiple recent credit inquiries."
+    },
+    {
+      "loan_id": "LC-107659",
+      "actual_default": 0,
+      "predicted_decline": 1,
+      "tier1_prob": 0.2756,
+      "fused_prob": 0.2756,
+      "sub_grade": "C1",
+      "dti": 29.81,
+      "fico_range_low": 751,
+      "desc": "Planned medical dental procedure financing backed by tenured hospital staff position and clean repayment history."
+    }
+  ]
+}

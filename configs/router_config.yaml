@@ -1,0 +1,26 @@
+seed: 42
+
+temporal_split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+calibration:
+  num_bins: 15
+
+business_costs:
+  false_negative_usd: 2500.0
+  false_positive_usd: 350.0
+  tier3_call_usd: 0.005
+  human_review_usd: 15.00
+
+qlora_tier3:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  epochs: 3
+  learning_rate: 0.0002
+
+deberta_baseline:
+  model_name: microsoft/deberta-v3-small

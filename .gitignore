@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/*.csv
+artifacts/*.onnx
+artifacts/*.pkl
+*.pt
+*.bin
+*.safetensors
+data/raw/*.zip

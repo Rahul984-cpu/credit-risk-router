@@ -1,0 +1,12 @@
+{
+  "submitted": 500,
+  "success": 500,
+  "errors": 0,
+  "elapsed_s": 2.0563460999983363,
+  "success_per_s": 243.14973048574097,
+  "client_concurrency_limit": 500,
+  "transport": "localhost TCP, warmed single Uvicorn worker",
+  "p50_ms": 1658.1587999971816,
+  "p95_ms": 1953.0870649999995,
+  "p99_ms": 2010.0236410023354
+}

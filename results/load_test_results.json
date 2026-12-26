@@ -1,0 +1,7 @@
+{
+  "total_requests": 60,
+  "tier3_escalation_rate": 0.2,
+  "p50_ms": 1.25,
+  "p95_ms": 2.89,
+  "p99_ms": 3.32
+}
